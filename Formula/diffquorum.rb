@@ -1,8 +1,8 @@
 class Diffquorum < Formula
   desc "Zero-dependency multi-agent pointer coordination, blind anti-fake-quorum & modal-safe wake CLI"
   homepage "https://github.com/Ziqi/diffquorum"
-  url "https://github.com/Ziqi/diffquorum/releases/download/v0.3.0/diffquorum-v0.3.0.tar.gz"
-  sha256 "e7071996729336ca95847855ade7e40a036299748da14fa937bb12206a4f330f"
+  url "https://github.com/Ziqi/diffquorum/releases/download/v0.4.0/diffquorum-v0.4.0.tar.gz"
+  sha256 "09d21eae1797f3e2049d33b08e3a870dca253c3d9599d3fb152efd179bfef283"
   license "MIT"
 
   depends_on "python@3.12"
@@ -21,11 +21,12 @@ class Diffquorum < Formula
 
   test do
     ver_out = shell_output("#{bin}/diffquorum --version")
-    assert_match "0.3.0", ver_out
+    assert_match "0.4.0", ver_out
     system bin/"diffquorum", "init", "--root", testpath/"dq-demo"
     system bin/"diffquorum", "preflight", "--root", testpath/"dq-demo", "--write-path", testpath/"dq-demo"
     system bin/"diffquorum", "doctor", "--root", testpath/"dq-demo"
     system bin/"diffquorum", "quorum", "--root", testpath/"dq-demo", "--topic", "Brew smoke test"
     system bin/"diffquorum", "peer-gate-check", "--action", "daily_coding", "--actor-seat", "worker-a"
+    system bin/"diffquorum", "pipeline-check", "--stages", "s1,s2", "--from-seat", "s1", "--to-seat", "s2", "--direction", "forward", "--artifact-sha256", "a" * 64
   end
 end
