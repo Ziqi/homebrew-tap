@@ -1,8 +1,8 @@
 class Diffquorum < Formula
   desc "Zero-dependency multi-agent pointer coordination, blind anti-fake-quorum & modal-safe wake CLI"
   homepage "https://github.com/Ziqi/diffquorum"
-  url "https://github.com/Ziqi/diffquorum/releases/download/v0.4.0/diffquorum-v0.4.0.tar.gz"
-  sha256 "09d21eae1797f3e2049d33b08e3a870dca253c3d9599d3fb152efd179bfef283"
+  url "https://github.com/Ziqi/diffquorum/releases/download/v0.5.0/diffquorum-v0.5.0.tar.gz"
+  sha256 "4d48f265e0a46e5f7d54acc598e18cdb7d8e6210ab28fcf18a63bcbeccfc7ba9"
   license "MIT"
 
   depends_on "python@3.12"
@@ -21,7 +21,7 @@ class Diffquorum < Formula
 
   test do
     ver_out = shell_output("#{bin}/diffquorum --version")
-    assert_match "0.4.0", ver_out
+    assert_match "0.5.0", ver_out
     system bin/"diffquorum", "init", "--root", testpath/"dq-demo"
     system bin/"diffquorum", "preflight", "--root", testpath/"dq-demo", "--write-path", testpath/"dq-demo"
     system bin/"diffquorum", "doctor", "--root", testpath/"dq-demo"
