@@ -1,8 +1,8 @@
 class StarshieldForensics < Formula
-  desc "Offline Chromium LevelDB carver, container structure screener, and read-only MCP CLI"
+  desc "Offline Chromium LevelDB carver, PDF/container tamper screener, and 11-tool MCP CLI"
   homepage "https://ziqi.github.io/starshield/"
-  url "https://files.pythonhosted.org/packages/9f/7a/fb995bac7f1aebae92f5d061c0bc8c9ddf5b969f8e909c71b68e5c852e31/starshield_forensics-0.4.1.tar.gz"
-  sha256 "922eb9a7d4b18ac6c6fe45bd1f81e23e34c0f9e828d712e97df33b2f9a87be48"
+  url "https://files.pythonhosted.org/packages/b7/a0/f1267ba8c62e1ee46ec28b7a6652ef14b5594f26cdd4c63e35d629120b9a/starshield_forensics-0.6.0.tar.gz"
+  sha256 "1989a93b560eebdedd122e9a5e374938154b848160b93f119df2b0171a872018"
   license "MIT"
 
   depends_on "python@3.12"
@@ -20,10 +20,11 @@ class StarshieldForensics < Formula
 
   test do
     output = shell_output("#{bin}/starshield demo")
-    assert_match "starshield-forensics/0.4.1", output
+    assert_match "starshield-forensics/0.6.0", output
     mcp_out = pipe_output("#{bin}/starshield mcp", '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' + "\n")
     assert_match "starshield_demo", mcp_out
     assert_match "starshield_inspect_pdf_tamper", mcp_out
+    assert_match "starshield_ingest_velo_zip", mcp_out
 
     (testpath/"starshield").mkpath
     (testpath/"starshield/__init__.py").write "raise RuntimeError('SHADOW_HIJACK')\n"
@@ -40,7 +41,7 @@ class StarshieldForensics < Formula
       (usersite/"inject.pth").write "import os; os._exit(99)\n"
 
       safe_out = Dir.chdir(testpath) { shell_output("#{bin}/starshield demo") }
-      assert_match "starshield-forensics/0.4.1", safe_out
+      assert_match "starshield-forensics/0.6.0", safe_out
     ensure
       ENV.delete("PYTHONUSERBASE")
       ENV.delete("PYTHONUSERSITE")
