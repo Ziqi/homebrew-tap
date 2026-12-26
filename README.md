@@ -3,7 +3,7 @@
 [![Tap CI](https://github.com/Ziqi/homebrew-tap/actions/workflows/ci.yml/badge.svg)](https://github.com/Ziqi/homebrew-tap/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
-Official **Homebrew** (macOS & Linuxbrew) tap for zero-dependency deterministic verification, digital forensics, sandbox policy, and financial time-series toolkits maintained by [`@Ziqi`](https://github.com/Ziqi). Every formula installs from bit-for-bit reproducible, Sigstore **SLSA Build Level 3** attested release archives.
+Official **Homebrew** (macOS & Linuxbrew) tap for zero-dependency computational forensics, deterministic verification, AI-sandbox policy, and financial time-series toolkits maintained by [`@Ziqi`](https://github.com/Ziqi). Every formula installs from bit-for-bit reproducible, Sigstore **SLSA Build Level 3** attested release archives.
 
 ## 30-Second Quickstart
 
